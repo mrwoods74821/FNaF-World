@@ -1,0 +1,7 @@
+"fnafworld"
+{
+    "base"              "sandbox"
+    "title"             "FNaF World"
+    "author"            "dayflare"
+    "menusystem"        "1"
+}
