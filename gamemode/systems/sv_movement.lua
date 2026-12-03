@@ -9,9 +9,10 @@ hook.Add("PlayerSpawn", "FNaFWorld_PlayerSpawn", function(ply)
     ply:SetNWInt("dir", DIR_DOWN)
     ply:SetNWBool("moving", false)
 
-    -- Initialize 2D position (center of world in pixels)
-    ply:SetNWFloat("px", (WORLD_WIDTH * TILE_SIZE) / 2)
-    ply:SetNWFloat("py", (WORLD_HEIGHT * TILE_SIZE) / 2)
+    -- Initialize 2D position (centered on the spawn clearing carved at GetWorldCenter())
+    local cx, cy = FNaFWorld.GetWorldCenter()
+    ply:SetNWFloat("px", cx * TILE_SIZE + (TILE_SIZE - PLAYER_SPRITE_SIZE) / 2)
+    ply:SetNWFloat("py", cy * TILE_SIZE + (TILE_SIZE - PLAYER_SPRITE_SIZE) / 2)
     ply:SetJumpPower(0) -- Disable jump sound/logic
 end)
 
